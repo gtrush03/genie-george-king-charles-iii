@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: document
+  BEST FOR: essays, manifestos, retreat bookings, monastery booking pages, books,
+            single-subject newsletters, restaurant menus, simple bookings.
+  REFERENCES: paulgraham.com, craigmod.com, monolithic letterpress booklets.
+  STRUCTURE: single column, type-driven, generous whitespace, footnoted.
+              one image (frontispiece), running heads, cite-heavy.
+  Renders beautifully without javascript or imagery.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>King Charles III — A portrait of Britain's reigning monarch.</title>
+  <meta name="description" content="A portrait of Britain's reigning monarch.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="King Charles III">
+  <meta property="og:description" content="A portrait of Britain's reigning monarch.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #faf8f5;
+      --bg1: #ffffff;
+      --bg2: #ffffff;
+      --ink0: #2d2d2d;
+      --ink1: #4c4b4b;
+      --ink-mute: #898887;
+      --line: #dbdad7;
+      --line-strong: #bdbbb9;
+      --accent: #c41e3a;
+      --accent-soft: #e4a1aa;
+      --display: 'Crimson Text', 'Times New Roman', serif;
+      --body: 'Crimson Text', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(17px, 0.4vw + 15px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .doc {
+      max-width: 640px; margin: 0 auto;
+      padding: clamp(48px, 10vw, 120px) clamp(20px, 5vw, 32px) clamp(64px, 12vw, 160px);
+    }
+
+    .running-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: clamp(48px, 8vw, 96px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .running-head a { color: var(--ink-mute); text-decoration: none; }
+    .running-head a:hover { color: var(--accent); }
+
+    .frontispiece {
+      margin: 0 -8px clamp(48px, 8vw, 80px); border-radius: 4px; overflow: hidden;
+      aspect-ratio: 3/2; background: var(--bg1);
+    }
+    .frontispiece img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92); }
+
+    h1 {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lede {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(20px, 1.5vw + 14px, 26px); line-height: 1.4;
+      color: var(--ink1);
+      margin-bottom: clamp(32px, 6vw, 56px);
+      max-width: 38ch;
+    }
+    .byline {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding-bottom: clamp(40px, 6vw, 64px);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: clamp(40px, 6vw, 64px);
+    }
+
+    .doc h2 {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.015em;
+      margin: clamp(48px, 8vw, 80px) 0 16px;
+      counter-increment: section;
+    }
+    .doc h2::before {
+      content: "§ " counter(section, decimal-leading-zero) "  ";
+      font-family: var(--mono); font-size: 0.5em; color: var(--accent);
+      letter-spacing: 0.18em; text-transform: uppercase; vertical-align: 0.3em;
+    }
+    .doc { counter-reset: section; }
+
+    .doc p { margin-bottom: 1.2em; color: var(--ink1); }
+    .doc p:first-of-type::first-letter {
+      font-family: var(--display); font-weight: 500;
+      font-size: 4em; line-height: 0.85;
+      float: left; padding: 0.05em 0.12em 0 0;
+      color: var(--accent);
+    }
+    .doc strong { color: var(--ink0); font-weight: 600; }
+    .doc em { font-style: italic; color: var(--ink0); }
+    .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .doc a:hover { color: var(--ink0); }
+
+    .doc blockquote {
+      font-family: var(--display); font-style: italic;
+      font-size: clamp(20px, 1vw + 16px, 24px); line-height: 1.4;
+      padding: 24px 0 24px 28px; margin: 32px 0;
+      border-left: 2px solid var(--accent);
+      color: var(--ink0);
+    }
+    .doc blockquote cite { display: block; margin-top: 12px; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .doc ul, .doc ol { margin: 16px 0 24px 24px; color: var(--ink1); }
+    .doc li { margin-bottom: 8px; }
+    .doc li::marker { color: var(--accent); font-family: var(--mono); }
+
+    .key-detail {
+      display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px;
+      padding: 24px; margin: 40px 0;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg1);
+      font-family: var(--mono); font-size: 13px;
+    }
+    .key-detail dt { color: var(--ink-mute); letter-spacing: 0.1em; text-transform: uppercase; font-size: 11px; }
+    .key-detail dd { color: var(--ink0); }
+
+    .booking {
+      padding: clamp(40px, 7vw, 64px) 0 0;
+      margin-top: clamp(48px, 8vw, 80px);
+      border-top: 1px solid var(--line);
+    }
+    .booking h3 {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.015em;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 26px;
+      background: var(--accent); color: var(--bg0);
+      font-family: var(--body); font-weight: 500; font-size: 15px;
+      border-radius: 4px; text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s ease;
+    }
+    .btn:hover { background: color-mix(in srgb, var(--accent) 85%, white); }
+
+    .colophon {
+      margin-top: clamp(80px, 12vw, 140px); padding-top: clamp(40px, 6vw, 64px);
+      border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-mute); text-align: center;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .colophon a { color: var(--ink-mute); text-decoration: none; }
+    .colophon a:hover { color: var(--accent); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .doc > * { opacity: 0; transform: translateY(8px); animation: settle 1.2s ease-out forwards; }
+      .doc > *:nth-child(1) { animation-delay: 0s; }
+      .doc > *:nth-child(2) { animation-delay: .15s; }
+      .doc > *:nth-child(3) { animation-delay: .3s; }
+      .doc > *:nth-child(n+4) { animation-delay: .45s; }
+      @keyframes settle { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    
+.frontispiece{aspect-ratio:4/5;max-width:480px;margin-left:auto;margin-right:auto;}
+.frontispiece img{filter:saturate(.96) contrast(1.02)}
+.doc h1{font-feature-settings:'liga','dlig'}
+.doc h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.doc figure{margin-block:48px}
+.doc figcaption{margin-top:12px}
+
+  </style>
+</head>
+<body>
+
+<article class="doc">
+
+  <header class="running-head">
+    <span>King Charles III</span>
+    <a href="https://www.royal.uk">royal.uk</a>
+  </header>
+
+  <div class="frontispiece"><img src="assets/hero.jpg" alt="Formal portrait of King Charles III" loading="eager"></div>
+
+  <h1>King <em>Charles</em> III</h1>
+  <p class="lede">Born 1948. Acceded to the throne on 8 September 2022, following the death of Queen Elizabeth II. Head of State for the United Kingdom and fourteen Commonwealth realms.</p>
+  <p class="byline">FILED 2026-04-29 · LONDON · OBSERVED BY @GEORGE</p>
+
+  
+<h2 id="biography">Accession</h2>
+<p>Charles Philip Arthur George was born on 14 November 1948 at Buckingham Palace, the first child of Princess Elizabeth and Prince Philip, Duke of Edinburgh. He became heir apparent at his mother's accession in 1952 and held the title <em>Prince of Wales</em> for seventy years — the longest tenure of any heir in British history.</p>
+
+<p>On 8 September 2022, following the death of Queen Elizabeth II, Charles became King. His coronation took place on 6 May 2023 at Westminster Abbey, conducted by the Archbishop of Canterbury Justin Welby — the first British coronation in seventy years.</p>
+
+<blockquote>
+  My mother set an example of selfless duty which, with God's help and your counsels, I am resolved faithfully to follow.
+  <cite>— King Charles III, accession statement, 9 September 2022</cite>
+</blockquote>
+
+<figure style="margin:48px -8px;border-radius:4px;overflow:hidden;">
+  <img src="assets/section-1.jpg" alt="Archival photograph from the early life of Prince Charles" style="width:100%;display:block;filter:saturate(.92);">
+</figure>
+
+<h2>Life and Reign</h2>
+<p>The arc of his life maps onto the post-war reshaping of Britain itself — public school at Gordonstoun, university at Cambridge, the Royal Navy, a long apprenticeship in waiting.</p>
+
+<ul>
+  <li><strong>1948</strong> — Born 14 November at Buckingham Palace.</li>
+  <li><strong>1952</strong> — Mother accedes; Charles becomes heir apparent at age three.</li>
+  <li><strong>1969</strong> — Invested as Prince of Wales at Caernarfon Castle.</li>
+  <li><strong>1981</strong> — Marries Diana Spencer at St Paul's Cathedral.</li>
+  <li><strong>1982</strong> — Birth of Prince William Arthur Philip Louis.</li>
+  <li><strong>1984</strong> — Birth of Prince Henry Charles Albert David.</li>
+  <li><strong>1996</strong> — Divorces Diana Spencer.</li>
+  <li><strong>2005</strong> — Marries Camilla Parker Bowles at Windsor Guildhall.</li>
+  <li><strong>2022</strong> — Accedes to the throne on 8 September.</li>
+  <li><strong>2023</strong> — Crowned King at Westminster Abbey, 6 May.</li>
+  <li><strong>2024</strong> — Public diagnosis of cancer; resumes royal duties later in the year.</li>
+</ul>
+
+<h2>Roles and Responsibilities</h2>
+<p>The King is constitutional monarch of the United Kingdom and Head of State for fourteen Commonwealth realms — a role with limited political power but considerable ceremonial and symbolic weight. He is also <em>Supreme Governor of the Church of England</em>.</p>
+
+<p>The fourteen realms beyond the United Kingdom: Canada, Australia, New Zealand, Jamaica, the Bahamas, Belize, Grenada, Papua New Guinea, the Solomon Islands, Tuvalu, Saint Kitts and Nevis, Antigua and Barbuda, Saint Lucia, and Saint Vincent and the Grenadines.</p>
+
+<p>Beyond the constitutional role, he serves as patron of more than four hundred charities and organisations, with long-running advocacy for environmental conservation, sustainable architecture, and organic agriculture.</p>
+
+<figure style="margin:48px -8px;border-radius:4px;overflow:hidden;">
+  <img src="assets/section-2.jpg" alt="Westminster Abbey coronation ceremony, 6 May 2023" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;filter:saturate(.92);">
+  <figcaption style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);text-align:center;padding-top:12px;">The coronation · Westminster Abbey · 6 May 2023</figcaption>
+</figure>
+
+<h2>Family</h2>
+<p>The household at the centre of public attention is, on paper, small.</p>
+
+<dl class="key-detail" style="grid-template-columns:max-content 1fr;">
+  <dt>Queen Camilla</dt><dd>Wife. Married 2005. Patron of literacy and domestic-violence charities.</dd>
+  <dt>Prince William</dt><dd>Elder son, b. 1982. Prince of Wales. Heir apparent.</dd>
+  <dt>Prince Harry</dt><dd>Younger son, b. 1984. Duke of Sussex. Resident in California.</dd>
+  <dt>Prince George</dt><dd>Grandson, b. 2013. Second in line.</dd>
+  <dt>Princess Charlotte</dt><dd>Granddaughter, b. 2015. Third in line.</dd>
+  <dt>Prince Louis</dt><dd>Grandson, b. 2018. Fourth in line.</dd>
+  <dt>Archie & Lilibet</dt><dd>Grandchildren via Prince Harry. b. 2019, 2021.</dd>
+</dl>
+
+<h2>Causes</h2>
+<p>Long before the throne, he was already an unfashionable environmentalist. He spoke about climate change to confused audiences in the early 1970s, founded the <em>Prince's Trust</em> in 1976 to back disadvantaged young people, and later established the Prince's Foundation to promote walkable neighbourhoods, traditional crafts, and sustainable architecture.</p>
+
+<p>The Duchy of Cornwall, his estate as Prince of Wales, became a real-world laboratory: organic farming at Highgrove, traditional masonry at Poundbury, and an early model for what is now called <em>regenerative agriculture</em>. Critics rolled their eyes; many of those positions are now mainstream policy.</p>
+
+<figure style="margin:48px -8px;border-radius:4px;overflow:hidden;">
+  <img src="assets/section-3.jpg" alt="The King walking through an organic garden, environmental advocacy" style="width:100%;display:block;filter:saturate(.92);">
+</figure>
+
+<h2>By the Numbers</h2>
+<p>Some figures from public record.</p>
+
+<dl class="key-detail">
+  <dt>Born</dt><dd>14 November 1948 — Buckingham Palace, London</dd>
+  <dt>Age</dt><dd>77 years</dd>
+  <dt>Years as heir</dt><dd>70 years (1952 – 2022)</dd>
+  <dt>Reign began</dt><dd>8 September 2022</dd>
+  <dt>Coronation</dt><dd>6 May 2023, Westminster Abbey</dd>
+  <dt>Realms</dt><dd>15 (UK + 14 Commonwealth realms)</dd>
+  <dt>Charities (patron)</dt><dd>~400 organisations</dd>
+  <dt>Personal estate</dt><dd>Sandringham, Balmoral, Highgrove (private)</dd>
+  <dt>Crown estate</dt><dd>£15.6bn (held in right of the Crown, not personally)</dd>
+</dl>
+
+<h2>Controversies</h2>
+<p>No reign is uncomplicated. Public flashpoints include the breakdown of his marriage to Diana, Princess of Wales; the so-called <em>"black spider memos"</em> revealed in 2015 (private letters lobbying ministers on architecture, complementary medicine, and farming); and ongoing debates over the wealth of the Duchies of Cornwall and Lancaster, which generate income outside ordinary taxation.</p>
+
+<p>His relationship with the press is wary; with his younger son, publicly strained. The institution he leads is more popular at home than abroad: across the Commonwealth realms, support for the monarchy is uneven and quietly waning in places like Jamaica and Australia.</p>
+
+<h2>Recent</h2>
+<p>In February 2024, Buckingham Palace announced a cancer diagnosis. Public engagements scaled back through the spring; he resumed full duties later that year and continues a steady schedule of state visits, garden parties, investitures, and speeches into 2026.</p>
+
+<p>The day of <em>this</em> writing — the day someone, somewhere on a London street, said quietly to a friend, "the king just walked past us" — is a small reminder that the most public man in Britain is also, occasionally, just a man walking past you in a coat.</p>
+
+<figure style="margin:48px -8px;border-radius:4px;overflow:hidden;max-width:50%;margin-left:auto;margin-right:auto;">
+  <img src="assets/detail.jpg" alt="Detail of the Imperial State Crown" style="width:100%;display:block;border-radius:4px;">
+  <figcaption style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);text-align:center;padding-top:12px;">Imperial State Crown · detail</figcaption>
+</figure>
+
+
+
+  <dl class="key-detail">
+    <dt>Born</dt><dd>14 November 1948 — Buckingham Palace</dd><dt>Heir for</dt><dd>70 years (1952 – 2022)</dd><dt>Reign began</dt><dd>8 September 2022</dd><dt>Coronation</dt><dd>6 May 2023, Westminster Abbey</dd><dt>Realms</dt><dd>15 (UK + 14 Commonwealth)</dd><dt>Patronages</dt><dd>~400 charities and organisations</dd><dt>Successor</dt><dd>Prince William, Prince of Wales</dd>
+  </dl>
+
+  <section class="booking">
+    <h3><em>Curious to learn more?</em></h3>
+    <p style="margin-bottom:24px;">The official record — engagements, speeches, the latest from the Royal Household — sits one click away.</p>
+    <a href="https://www.royal.uk" class="btn">Visit royal.uk</a>
+  </section>
+
+  <footer class="colophon">
+    <span>Filed for @george · 29 April 2026 · he crossed by us, and we were curious to learn more.</span>
+    <span>Sources — royal.uk · Wikipedia · BBC News · The Guardian · public domain. © 2026 Royal Household; this is an editorial profile.</span>
+  </footer>
+
+</article>
+
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" class="genie-watermark"
+   aria-label="Made with Genie · jelly-claw.com">
+  <img src="favicon.svg" width="20" height="20" alt="">
+  <span>genie</span>
+</a>
+<style>
+  .genie-watermark{position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:#ffffffcc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;color:var(--ink-mute);font:11px/1 'Inter',sans-serif;letter-spacing:0.16em;text-decoration:none;text-transform:uppercase;z-index:9999;transition:color .15s,border-color .15s}
+  .genie-watermark:hover{color:var(--ink0);border-color:var(--line-strong)}
+  @media (max-width:480px){.genie-watermark{bottom:10px;right:10px;padding:5px 10px 5px 6px;font-size:10px}}
+</style>
+
+
+</body>
+</html>
